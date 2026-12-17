@@ -15,5 +15,18 @@
             }
             require_once __DIR__.'/../view/formPhongBan.php';
         }
+        public function getById($id){
+            $model = new PhongBan();
+            $phongBan = $model->getById($id);
+            require __DIR__.'/../view/formPhongBan.php';
+        }
+        public function update(){
+            if(isset($_POST['submit'])){
+                $model = new PhongBan();
+                $model->update($_POST);
+                header('location:index.php?action=phongban');
+                exit();
+            }
+        }
     }
 ?>

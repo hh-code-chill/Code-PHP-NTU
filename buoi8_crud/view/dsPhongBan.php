@@ -6,15 +6,23 @@
 </div>
 <div class="table-responsive">
     <table class="table table-hover align-middle mb-0">
-        <thead><tr><th>Mã phòng</th><th>Tên phòng</th><th>Người quản lý</th></tr></thead>
+        <thead>
+            <tr>
+                <th class="text-center">Mã phòng</th>
+                <th>Tên phòng</th>
+                <th>Người quản lý</th>
+                <th>Tùy chọn</th>
+            </tr>
+        </thead>
         <tbody>
-            <?php
-                while($row = $dsPhongBan->fetch()){
-                    echo "
-                        <tr><td>{$row["MaPhong"]}</td><td>{$row["TenPhong"]}</td><td>{$row["NguoiQuanLy"]}</td></tr>
-                    ";
-                }
-            ?>
+            <?php while ($row = $dsPhongBan->fetch()): ?>
+                <tr>
+                    <td class="text-center"><?= htmlspecialchars($row["MaPhong"] ?? '') ?></td>
+                    <td><?= htmlspecialchars($row["TenPhong"] ?? '') ?></td>
+                    <td><?= htmlspecialchars($row["NguoiQuanLy"] ?? '') ?></td>
+                    <td><a href="index.php?action=editphongban&id=<?= urlencode($row['MaPhong'] ?? '') ?>">✒️</a></td>
+                </tr>
+            <?php endwhile; ?>
         </tbody>
     </table>
 </div>

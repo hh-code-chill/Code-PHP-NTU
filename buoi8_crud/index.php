@@ -99,14 +99,23 @@
         <div class="card">
           <?php
             $action = $_GET['action'] ?? 'home';
+            $id = $_GET['id'] ?? '';
+            $controller = new PhongBanController();
             switch ($action) {
               case 'phongban':
-                $controller = new PhongBanController();
                 $controller->getAll();
                 break;
               case 'addphongban':
-                $controller = new PhongBanController();
                 $controller->insert();
+                break;
+              case 'updatephongban':
+                $controller->update($id);
+                break;
+              case 'editphongban':
+                $controller->getById($id);
+                break;
+              case 'updatephongban':
+                $controller->update();
                 break;
             }
           ?>
