@@ -1,6 +1,7 @@
 <?php
   ob_start();
   require_once __DIR__.'/controller/PhongBanController.php';
+  require_once __DIR__.'/controller/CongTrinhController.php';
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -87,7 +88,7 @@
           <div class="list-group list-group-flush">
             <a href="#" class="list-group-item list-group-item-action active"><i class="bi bi-speedometer2 me-2"></i>Tổng quan</a>
             <a href="index.php?action=phongban" class="list-group-item list-group-item-action"><i class="bi bi-tags me-2"></i>Danh mục phòng ban</a>
-            <a href="#" class="list-group-item list-group-item-action"><i class="bi bi-box-seam me-2"></i>Sản phẩm</a>
+            <a href="index.php?action=congtrinh" class="list-group-item list-group-item-action"><i class="bi bi-box-seam me-2"></i>Danh mục công trình</a>
             <a href="#" class="list-group-item list-group-item-action"><i class="bi bi-receipt me-2"></i>Đơn hàng</a>
             <a href="#" class="list-group-item list-group-item-action"><i class="bi bi-people me-2"></i>Người dùng</a>
             <a href="#" class="list-group-item list-group-item-action"><i class="bi bi-gear me-2"></i>Cài đặt</a>
@@ -100,25 +101,41 @@
           <?php
             $action = $_GET['action'] ?? 'home';
             $id = $_GET['id'] ?? '';
-            $controller = new PhongBanController();
+            $phongBanController = new PhongBanController();
+            $congTrinhController = new CongTrinhController();
             switch ($action) {
+              // --- PHÒNG BAN ---
               case 'phongban':
-                $controller->getAll();
+                $phongBanController->getAll();
                 break;
               case 'addphongban':
-                $controller->insert();
-                break;
-              case 'updatephongban':
-                $controller->update($id);
+                $phongBanController->insert();
                 break;
               case 'editphongban':
-                $controller->getById($id);
+                $phongBanController->getById($id);
                 break;
               case 'updatephongban':
-                $controller->update();
+                $phongBanController->update();
                 break;
               case 'deletephongban':
-                $controller->delete($id);
+                $phongBanController->delete($id);
+                break;
+
+              // --- CÔNG TRÌNH ---
+              case 'congtrinh':
+                $congTrinhController->getAll();
+                break;
+              case 'addcongtrinh':
+                $congTrinhController->insert();
+                break;
+              case 'editcongtrinh':
+                $congTrinhController->getById($id);
+                break;
+              case 'updatecongtrinh':
+                $congTrinhController->update();
+                break;
+              case 'deletecongtrinh':
+                $congTrinhController->delete($id);
                 break;
             }
           ?>
