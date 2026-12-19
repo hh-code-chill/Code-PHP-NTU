@@ -28,5 +28,13 @@
                 exit();
             }
         }
+        public function delete($id){
+            if(!empty($id)){
+                $model = new PhongBan();
+                $model->delete($id);
+                header('location:index.php?action=phongban');
+                exit();
+            }
+        }
     }
 ?>

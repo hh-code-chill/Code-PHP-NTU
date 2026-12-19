@@ -20,7 +20,13 @@
                     <td class="text-center"><?= htmlspecialchars($row["MaPhong"] ?? '') ?></td>
                     <td><?= htmlspecialchars($row["TenPhong"] ?? '') ?></td>
                     <td><?= htmlspecialchars($row["NguoiQuanLy"] ?? '') ?></td>
-                    <td><a href="index.php?action=editphongban&id=<?= urlencode($row['MaPhong'] ?? '') ?>">✒️</a></td>
+                    <td>
+                        <a href="index.php?action=editphongban&id=<?= urlencode($row['MaPhong'] ?? '') ?>">✒️</a>
+                        <a 
+                            href="index.php?action=deletephongban&id=<?= urlencode($row['MaPhong'] ?? '') ?>" 
+                            onclick="return confirm('Bạn có chắc muốn xóa phòng ban này?');">🚮
+                        </a>
+                    </td>
                 </tr>
             <?php endwhile; ?>
         </tbody>

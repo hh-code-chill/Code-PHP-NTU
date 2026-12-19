@@ -38,5 +38,13 @@
                 echo "Lỗi: " . $e->getMessage();                
             }
         }
+        public function delete($id){
+            try {
+                $stmt = $this->pdo->prepare("DELETE FROM tblphongban WHERE MaPhong = ?");
+                $stmt->execute([$id]);
+            } catch (PDOException $e) {
+                echo "Lỗi: " . $e->getMessage();
+            }
+        }
     }
 ?>

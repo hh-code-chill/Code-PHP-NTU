@@ -117,6 +117,9 @@
               case 'updatephongban':
                 $controller->update();
                 break;
+              case 'deletephongban':
+                $controller->delete($id);
+                break;
             }
           ?>
         </div>
