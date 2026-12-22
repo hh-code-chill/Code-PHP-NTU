@@ -1,0 +1,8 @@
+.avatar-nv {
+  width: 100px;
+  height: 100px;
+  object-fit: cover; /* Giữ đúng tỉ lệ ảnh, không bị méo */
+  border-radius: 50%; /* Bo tròn thành hình tròn (đổi thành 6px nếu thích bo góc vuông) */
+  border: 1px solid #dee2e6;
+  background-color: #fff;
+}
